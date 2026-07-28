@@ -1,0 +1,44 @@
+<section class="form-section">
+  <h2>Book New Appointment</h2>
+  <form method="POST" action="/appointments" class="data-form">
+    <div class="form-group">
+      <label for="agent_id">Agent <span class="required">*</span></label>
+      <select id="agent_id" name="agent_id" required>
+        <option value="">-- Select an agent --</option>
+        <% agents.forEach(function(agent) { %>
+        <option value="<%= agent.id %>"><%= agent.name %> (<%= agent.role %>)</option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="ailment_id">Ailment</label>
+      <select id="ailment_id" name="ailment_id">
+        <option value="">-- None (general checkup) --</option>
+        <% ailments.forEach(function(ailment) { %>
+        <option value="<%= ailment.id %>"><%= ailment.name %> (Severity: <%= ailment.severity %>/5)</option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="therapy_id">Therapy</label>
+      <select id="therapy_id" name="therapy_id">
+        <option value="">-- None --</option>
+        <% therapies.forEach(function(therapy) { %>
+        <option value="<%= therapy.id %>"><%= therapy.name %> (<%= therapy.duration_minutes %> min)</option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="scheduled_at">Date <span class="required">*</span></label>
+      <input type="date" id="scheduled_at" name="scheduled_at" required>
+    </div>
+    <div class="form-group">
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="notes" rows="2" placeholder="Optional notes..."></textarea>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn">Book Appointment</button>
+      <a href="/appointments" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</section>

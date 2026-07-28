@@ -2,6 +2,10 @@ import express from 'express';
 import path from 'path';
 import { initDb } from './models/db';
 import { router } from './routes/index';
+import { router as agentsRouter } from './routes/agents';
+import { router as ailmentsRouter } from './routes/ailments';
+import { router as therapiesRouter } from './routes/therapies';
+import { router as appointmentsRouter } from './routes/appointments';
 
 const app = express();
 const PORT = 3000;
@@ -15,6 +19,10 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', router);
+app.use('/agents', agentsRouter);
+app.use('/ailments', ailmentsRouter);
+app.use('/therapies', therapiesRouter);
+app.use('/appointments', appointmentsRouter);
 
 initDb();
 

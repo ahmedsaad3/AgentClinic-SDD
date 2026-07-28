@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-07-29
+
+- Add Phase 2 CRUD & Data: SQLite schema, seed data, models, routes, views, and tests for agents, ailments, therapies, and appointments
+
 ## 2026-07-28
 
 - Add integration tests for router configuration and layout template rendering

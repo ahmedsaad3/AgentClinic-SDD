@@ -16,33 +16,13 @@ function getRouteMethods(path: string): string[] {
 }
 
 describe('Router', () => {
-  it('should register all 5 routes', () => {
+  it('should register the home route', () => {
     const paths = getRoutePaths();
-    expect(paths).toHaveLength(5);
+    expect(paths).toHaveLength(1);
   });
 
   it('should have a landing route at /', () => {
     expect(getRoutePaths()).toContain('/');
     expect(getRouteMethods('/')).toEqual(['get']);
-  });
-
-  it('should have routes for all navigation sections', () => {
-    const paths = getRoutePaths();
-    expect(paths).toEqual(
-      expect.arrayContaining([
-        '/',
-        '/agents',
-        '/ailments',
-        '/therapies',
-        '/appointments',
-      ])
-    );
-  });
-
-  it('should register only GET methods for all routes', () => {
-    const paths = getRoutePaths();
-    for (const p of paths) {
-      expect(getRouteMethods(p)).toEqual(['get']);
-    }
   });
 });

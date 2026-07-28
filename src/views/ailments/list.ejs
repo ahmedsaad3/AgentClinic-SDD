@@ -1,0 +1,24 @@
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Severity</th>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% ailments.forEach(function(ailment) { %>
+    <tr>
+      <td><a href="/ailments/<%= ailment.id %>"><%= ailment.name %></a></td>
+      <td><span class="severity severity-<%= ailment.severity %>"><%= ailment.severity %>/5</span></td>
+      <td><%= ailment.description.substring(0, 60) %>...</td>
+      <td><a href="/ailments/<%= ailment.id %>">View Details</a></td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<div class="actions">
+  <a href="/ailments/new" class="btn">Add New Ailment</a>
+</div>

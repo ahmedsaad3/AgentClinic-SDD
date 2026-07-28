@@ -1,0 +1,24 @@
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Role</th>
+      <th>Model</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% agents.forEach(function(agent) { %>
+    <tr>
+      <td><a href="/agents/<%= agent.id %>"><%= agent.name %></a></td>
+      <td><%= agent.role %></td>
+      <td><%= agent.model %></td>
+      <td><a href="/agents/<%= agent.id %>">View Details</a></td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<div class="actions">
+  <a href="/agents/new" class="btn">Add New Agent</a>
+</div>
