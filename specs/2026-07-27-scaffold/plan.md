@@ -17,19 +17,19 @@
 
 - [ ] 3.1 Configure EJS as the view engine, with views in `src/views/`
 - [ ] 3.2 Serve static files from `src/public/` (CSS, images)
-- [ ] 3.3 Create a base layout partial (`src/views/partials/head.ejs`, `header.ejs`, `footer.ejs`)
+- [x] 3.3 Create layout component (`src/views/layout.ejs`) that composes three subcomponent files: `partials/header.ejs`, `partials/main.ejs`, and `partials/footer.ejs`; plus auxiliary partials (`head.ejs`, `nav.ejs`)
 
 ## 4. Routes & Navigation
 
-- [ ] 4.1 Create landing route (`GET /`) rendering `src/views/index.ejs`
+- [x] 4.1 Create landing route (`GET /`) rendering `src/views/layout.ejs` with `src/views/index.ejs` as content
 - [ ] 4.2 Add stub routes for `/agents`, `/ailments`, `/therapies`, `/appointments` (placeholder pages for future phases)
 - [ ] 4.3 Build site navigation partial (`src/views/partials/nav.ejs`) with links to all sections
 
 ## 5. Minimal AgentClinic Home Page
 
-- [ ] 5.1 Create `src/views/index.ejs` — clinic name, tagline, and a brief welcome message describing the clinic's purpose
+- [x] 5.1 Create `src/views/index.ejs` as content template — clinic welcome message. Rendered inside `layout.ejs`
 - [ ] 5.2 Use layout partials (head.ejs, header.ejs, footer.ejs) from Task 3.3
-- [ ] 5.3 Add CSS in `src/public/style.css` for the home page layout and navigation bar
+- [x] 5.3 Add CSS in `src/public/style.css` for the layout, header, navigation, main content, and footer
 
 ## 6. SQLite Database
 

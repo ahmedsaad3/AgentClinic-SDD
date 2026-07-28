@@ -39,9 +39,14 @@ npm run typecheck
 
 - [ ] `src/server.ts` — Express app entry
 - [ ] `src/routes/` — route modules
-- [ ] `src/views/` — EJS templates with partials
+- [ ] `src/views/layout.ejs` — main layout component composing three subcomponent files
+- [ ] `src/views/partials/header.ejs` — header subcomponent (clinic name and tagline)
+- [ ] `src/views/partials/main.ejs` — main content area subcomponent (slots in page content)
+- [ ] `src/views/partials/footer.ejs` — footer subcomponent (copyright)
+- [ ] `src/views/partials/head.ejs` — meta tags and CSS link
+- [ ] `src/views/partials/nav.ejs` — site navigation bar
 - [ ] `src/models/` — `db.ts` exporting the database connection
-- [ ] `src/public/style.css` — stylesheet
+- [ ] `src/public/style.css` — stylesheet for layout, navigation, and content areas
 - [ ] `tsconfig.json` — TypeScript configuration
 - [ ] `package.json` — dependencies and scripts
 

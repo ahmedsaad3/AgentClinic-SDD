@@ -2,7 +2,7 @@
 
 Implementation proceeds in nano phases, each delivering a shippable increment.
 
-## Phase 1 — Scaffold
+## Phase 1 — Scaffold ✅
 
 - Set up Express + TypeScript project structure
 - Configure EJS view engine and static file serving
