@@ -5,8 +5,9 @@
 - [ ] 1.1 Initialize npm project and install dependencies
   - `express`, `better-sqlite3`, `ejs`, `typescript`, `tsx`, `@types/express`, `@types/better-sqlite3`, `@types/ejs`
 - [ ] 1.2 Create `tsconfig.json` with strict mode, ESM or CommonJS output
-- [ ] 1.3 Add npm scripts: `dev` (tsx watch), `build` (tsc), `start` (node), `typecheck` (tsc --noEmit)
+- [ ] 1.3 Add npm scripts: `dev` (tsx watch), `build` (tsc), `start` (node), `typecheck` (tsc --noEmit), `test` (vitest run), `test:watch` (vitest)
 - [ ] 1.4 Create directory layout: `src/routes/`, `src/views/`, `src/models/`, `src/public/`
+- [ ] 1.5 Install vitest and create `vitest.config.ts` for TypeScript support
 
 ## 2. Express Server Setup
 

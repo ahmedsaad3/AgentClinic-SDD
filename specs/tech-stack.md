@@ -19,3 +19,4 @@ Express is the most popular Node.js server framework, battle-tested, well-docume
 
 - `tsx` for TypeScript execution without a build step during development
 - `typescript` for type-checking
+- `vitest` for testing and validation

@@ -13,6 +13,7 @@ Set up the complete project skeleton: Express + TypeScript server, EJS templatin
 | DB initialization | Auto-seed on first run | No extra commands needed for demo — just `npm run dev` and it works |
 | Database library | `better-sqlite3` | Synchronous API, zero-config, perfect for a demo/student project |
 | Templating | EJS | Server-rendered HTML, no client-side JS framework needed |
+| Testing framework | Vitest | Fast TypeScript-native test runner, compatible with Node.js |
 
 ## Context
 

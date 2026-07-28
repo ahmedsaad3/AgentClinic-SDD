@@ -35,7 +35,15 @@ npm run typecheck
 
 - [ ] Zero type errors
 
-### 5. File structure matches plan
+### 5. Tests pass
+
+```bash
+npm test
+```
+
+- [ ] All tests pass
+
+### 6. File structure matches plan
 
 - [ ] `src/server.ts` — Express app entry
 - [ ] `src/routes/` — route modules
@@ -48,7 +56,8 @@ npm run typecheck
 - [ ] `src/models/` — `db.ts` exporting the database connection
 - [ ] `src/public/style.css` — stylesheet for layout, navigation, and content areas
 - [ ] `tsconfig.json` — TypeScript configuration
-- [ ] `package.json` — dependencies and scripts
+- [ ] `package.json` — dependencies and scripts (including `test` and `test:watch`)
+- [ ] `vitest.config.ts` — vitest configuration for TypeScript
 
 ## Merge checklist
 
