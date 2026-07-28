@@ -30,7 +30,7 @@
 
 - [x] 5.1 Create `src/views/index.ejs` as content template — clinic welcome message. Rendered inside `layout.ejs`
 - [ ] 5.2 Use layout partials (head.ejs, header.ejs, footer.ejs) from Task 3.3
-- [x] 5.3 Add CSS in `src/public/style.css` for the layout, header, navigation, main content, and footer
+- [x] 5.3 Add responsive CSS in `src/public/style.css` — uses media queries to adapt layout, header, navigation, main content, and footer for tablet (≤768px) and mobile (≤480px) viewports
 
 ## 6. SQLite Database
 

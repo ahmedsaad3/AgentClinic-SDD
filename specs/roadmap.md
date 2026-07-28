@@ -6,7 +6,7 @@ Implementation proceeds in nano phases, each delivering a shippable increment.
 
 - Set up Express + TypeScript project structure
 - Configure EJS view engine and static file serving
-- Create a landing page with site navigation
+- Create a landing page with site navigation and responsive design
 - Wire up SQLite database connection
 
 ## Phase 2 — Data Model

@@ -20,6 +20,7 @@ npm run dev
 - [ ] Site navigation bar is visible with links: Home, Agents, Ailments, Therapies, Appointments
 - [ ] Navigation links point to their respective routes (`/`, `/agents`, `/ailments`, `/therapies`, `/appointments`)
 - [ ] CSS is served and applied (navigation bar styled, page has visual hierarchy)
+- [ ] Layout is responsive — navigation stacks vertically on mobile (≤480px), header/margin/padding shrink on tablet (≤768px) and mobile
 
 ### 3. Database creates and seeds
 

@@ -14,6 +14,7 @@ Set up the complete project skeleton: Express + TypeScript server, EJS templatin
 | Database library | `better-sqlite3` | Synchronous API, zero-config, perfect for a demo/student project |
 | Templating | EJS | Server-rendered HTML, no client-side JS framework needed |
 | Testing framework | Vitest | Fast TypeScript-native test runner, compatible with Node.js |
+| Styling | CSS (responsive) | Mobile-first responsive design with media queries; no frameworks needed |
 
 ## Context
 

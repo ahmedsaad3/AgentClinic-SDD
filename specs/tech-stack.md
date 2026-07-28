@@ -13,7 +13,7 @@ Express is the most popular Node.js server framework, battle-tested, well-docume
 | Framework   | Express.js              | Reliable, popular, minimal, server-side TS       |
 | Database    | SQLite (better-sqlite3) | Zero-config, file-based, perfect for demo/student |
 | Templating  | EJS                     | Server-rendered HTML, simple, no client JS needed |
-| Styling     | CSS                     | Modern CSS, responsive, attractive per Steve     |
+| Styling     | CSS                     | Responsive design with media queries, attractive per Steve |
 
 ## Dev Tools
 
