@@ -13,3 +13,5 @@ yarn-error.log*
 /dist
 *.db
 coverage
+
+.opencode
