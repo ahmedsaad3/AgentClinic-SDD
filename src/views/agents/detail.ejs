@@ -1,36 +1,36 @@
 <section class="detail">
   <h2><%= agent.name %></h2>
   <dl class="detail-list">
-    <dt>Role</dt>
+    <dt><%= t('agents.detail.role') %></dt>
     <dd><%= agent.role %></dd>
-    <dt>Model</dt>
+    <dt><%= t('agents.detail.model') %></dt>
     <dd><%= agent.model %></dd>
-    <dt>Registered</dt>
+    <dt><%= t('agents.detail.registered') %></dt>
     <dd><%= agent.created_at %></dd>
   </dl>
 </section>
 
 <% if (appointments.length > 0) { %>
 <section class="related">
-  <h3>Appointment History</h3>
+  <h3><%= t('agents.detail.appointmentHistory') %></h3>
   <table class="data-table">
     <thead>
       <tr>
-        <th>Date</th>
-        <th>Therapy</th>
-        <th>Ailment</th>
-        <th>Status</th>
-        <th>Notes</th>
+        <th><%= t('agents.detail.date') %></th>
+        <th><%= t('agents.detail.therapy') %></th>
+        <th><%= t('agents.detail.ailment') %></th>
+        <th><%= t('agents.detail.status') %></th>
+        <th><%= t('agents.detail.notes') %></th>
       </tr>
     </thead>
     <tbody>
       <% appointments.forEach(function(a) { %>
       <tr>
         <td><%= a.scheduled_at %></td>
-        <td><%= a.therapy_id ? a.therapy_id : '-' %></td>
-        <td><%= a.ailment_id ? a.ailment_id : '-' %></td>
-        <td><span class="status status-<%= a.status %>"><%= a.status %></span></td>
-        <td><%= a.notes || '-' %></td>
+        <td><%= a.therapy_id ? a.therapy_id : t('common.noneDash') %></td>
+        <td><%= a.ailment_id ? a.ailment_id : t('common.noneDash') %></td>
+        <td><span class="status status-<%= a.status %>"><%= t('common.status.' + a.status) %></span></td>
+        <td><%= a.notes || t('common.noneDash') %></td>
       </tr>
       <% }) %>
     </tbody>
@@ -39,5 +39,5 @@
 <% } %>
 
 <div class="actions">
-  <a href="/agents" class="btn">Back to Agents</a>
+  <a href="/agents" class="btn"><%= t('agents.detail.back') %></a>
 </div>

@@ -41,7 +41,7 @@ router.get('/', (_req, res) => {
   }
 
   res.render('layout', {
-    title: 'Appointments - AgentClinic',
+    title: res.locals.t('appointments.list.title'),
     content: 'appointments/list',
     grouped,
   });
@@ -52,7 +52,7 @@ router.get('/new', (_req, res) => {
   const therapies = therapyModel.getAll();
   const ailments = ailmentModel.getAll();
   res.render('layout', {
-    title: 'Book Appointment - AgentClinic',
+    title: res.locals.t('appointments.new.title'),
     content: 'appointments/new',
     agents,
     therapies,

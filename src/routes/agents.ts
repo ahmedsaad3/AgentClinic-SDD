@@ -6,11 +6,11 @@ export const router = Router();
 
 router.get('/', (_req, res) => {
   const agents = agentModel.getAll();
-  res.render('layout', { title: 'Agents - AgentClinic', content: 'agents/list', agents });
+  res.render('layout', { title: res.locals.t('agents.list.title'), content: 'agents/list', agents });
 });
 
 router.get('/new', (_req, res) => {
-  res.render('layout', { title: 'Add Agent - AgentClinic', content: 'agents/new' });
+  res.render('layout', { title: res.locals.t('agents.new.title'), content: 'agents/new' });
 });
 
 router.post('/', (req, res) => {
@@ -30,7 +30,7 @@ router.get('/:id', (req, res) => {
   }
   const appointments = appointmentModel.getByAgentId(id);
   res.render('layout', {
-    title: `${agent.name} - AgentClinic`,
+    title: `${agent.name} - ${res.locals.t('site.title')}`,
     content: 'agents/detail',
     agent,
     appointments,

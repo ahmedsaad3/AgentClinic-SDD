@@ -7,11 +7,11 @@ export const router = Router();
 
 router.get('/', (_req, res) => {
   const ailments = ailmentModel.getAll();
-  res.render('layout', { title: 'Ailments - AgentClinic', content: 'ailments/list', ailments });
+  res.render('layout', { title: res.locals.t('ailments.list.title'), content: 'ailments/list', ailments });
 });
 
 router.get('/new', (_req, res) => {
-  res.render('layout', { title: 'Add Ailment - AgentClinic', content: 'ailments/new' });
+  res.render('layout', { title: res.locals.t('ailments.new.title'), content: 'ailments/new' });
 });
 
 router.post('/', (req, res) => {
@@ -36,7 +36,7 @@ router.get('/:id', (req, res) => {
   const therapies = ailmentTherapyModel.getTherapiesForAilment(id);
   const allTherapies = therapyModel.getAll();
   res.render('layout', {
-    title: `${ailment.name} - AgentClinic`,
+    title: `${ailment.name} - ${res.locals.t('site.title')}`,
     content: 'ailments/detail',
     ailment,
     therapies,

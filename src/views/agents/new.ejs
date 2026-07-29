@@ -1,21 +1,21 @@
 <section class="form-section">
-  <h2>Add New Agent</h2>
+  <h2><%= t('agents.new.heading') %></h2>
   <form method="POST" action="/agents" class="data-form">
     <div class="form-group">
-      <label for="name">Name</label>
+      <label for="name"><%= t('agents.new.name') %></label>
       <input type="text" id="name" name="name" required>
     </div>
     <div class="form-group">
-      <label for="role">Role</label>
-      <input type="text" id="role" name="role" placeholder="e.g. Chat Assistant" required>
+      <label for="role"><%= t('agents.new.role') %></label>
+      <input type="text" id="role" name="role" placeholder="<%= t('agents.new.role.placeholder') %>" required>
     </div>
     <div class="form-group">
-      <label for="model">Model</label>
-      <input type="text" id="model" name="model" placeholder="e.g. GPT-4o" required>
+      <label for="model"><%= t('agents.new.model') %></label>
+      <input type="text" id="model" name="model" placeholder="<%= t('agents.new.model.placeholder') %>" required>
     </div>
     <div class="form-actions">
-      <button type="submit" class="btn">Create Agent</button>
-      <a href="/agents" class="btn btn-secondary">Cancel</a>
+      <button type="submit" class="btn"><%= t('agents.new.submit') %></button>
+      <a href="/agents" class="btn btn-secondary"><%= t('agents.new.cancel') %></a>
     </div>
   </form>
 </section>

@@ -1,10 +1,10 @@
 <table class="data-table">
   <thead>
     <tr>
-      <th>Name</th>
-      <th>Severity</th>
-      <th>Description</th>
-      <th>Actions</th>
+      <th><%= t('ailments.list.header.name') %></th>
+      <th><%= t('ailments.list.header.severity') %></th>
+      <th><%= t('ailments.list.header.description') %></th>
+      <th><%= t('ailments.list.header.actions') %></th>
     </tr>
   </thead>
   <tbody>
@@ -13,12 +13,12 @@
       <td><a href="/ailments/<%= ailment.id %>"><%= ailment.name %></a></td>
       <td><span class="severity severity-<%= ailment.severity %>"><%= ailment.severity %>/5</span></td>
       <td><%= ailment.description.substring(0, 60) %>...</td>
-      <td><a href="/ailments/<%= ailment.id %>">View Details</a></td>
+      <td><a href="/ailments/<%= ailment.id %>"><%= t('ailments.list.viewDetails') %></a></td>
     </tr>
     <% }) %>
   </tbody>
 </table>
 
 <div class="actions">
-  <a href="/ailments/new" class="btn">Add New Ailment</a>
+  <a href="/ailments/new" class="btn"><%= t('ailments.list.addNew') %></a>
 </div>

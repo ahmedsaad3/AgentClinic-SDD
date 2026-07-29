@@ -1,44 +1,44 @@
 <section class="form-section">
-  <h2>Book New Appointment</h2>
+  <h2><%= t('appointments.new.heading') %></h2>
   <form method="POST" action="/appointments" class="data-form">
     <div class="form-group">
-      <label for="agent_id">Agent <span class="required">*</span></label>
+      <label for="agent_id"><%= t('appointments.new.agent') %> <span class="required"><%= t('common.required') %></span></label>
       <select id="agent_id" name="agent_id" required>
-        <option value="">-- Select an agent --</option>
+        <option value=""><%= t('appointments.new.agent.placeholder') %></option>
         <% agents.forEach(function(agent) { %>
         <option value="<%= agent.id %>"><%= agent.name %> (<%= agent.role %>)</option>
         <% }) %>
       </select>
     </div>
     <div class="form-group">
-      <label for="ailment_id">Ailment</label>
+      <label for="ailment_id"><%= t('appointments.new.ailment') %></label>
       <select id="ailment_id" name="ailment_id">
-        <option value="">-- None (general checkup) --</option>
+        <option value=""><%= t('appointments.new.ailment.none') %></option>
         <% ailments.forEach(function(ailment) { %>
-        <option value="<%= ailment.id %>"><%= ailment.name %> (Severity: <%= ailment.severity %>/5)</option>
+        <option value="<%= ailment.id %>"><%= ailment.name %> (<%= t('common.severity') %>: <%= ailment.severity %>/5)</option>
         <% }) %>
       </select>
     </div>
     <div class="form-group">
-      <label for="therapy_id">Therapy</label>
+      <label for="therapy_id"><%= t('appointments.new.therapy') %></label>
       <select id="therapy_id" name="therapy_id">
-        <option value="">-- None --</option>
+        <option value=""><%= t('appointments.new.therapy.none') %></option>
         <% therapies.forEach(function(therapy) { %>
-        <option value="<%= therapy.id %>"><%= therapy.name %> (<%= therapy.duration_minutes %> min)</option>
+        <option value="<%= therapy.id %>"><%= therapy.name %> (<%= therapy.duration_minutes %> <%= t('common.min') %>)</option>
         <% }) %>
       </select>
     </div>
     <div class="form-group">
-      <label for="scheduled_at">Date <span class="required">*</span></label>
+      <label for="scheduled_at"><%= t('appointments.new.date') %> <span class="required"><%= t('common.required') %></span></label>
       <input type="date" id="scheduled_at" name="scheduled_at" required>
     </div>
     <div class="form-group">
-      <label for="notes">Notes</label>
-      <textarea id="notes" name="notes" rows="2" placeholder="Optional notes..."></textarea>
+      <label for="notes"><%= t('appointments.new.notes') %></label>
+      <textarea id="notes" name="notes" rows="2" placeholder="<%= t('appointments.new.notes.placeholder') %>"></textarea>
     </div>
     <div class="form-actions">
-      <button type="submit" class="btn">Book Appointment</button>
-      <a href="/appointments" class="btn btn-secondary">Cancel</a>
+      <button type="submit" class="btn"><%= t('appointments.new.submit') %></button>
+      <a href="/appointments" class="btn btn-secondary"><%= t('appointments.new.cancel') %></a>
     </div>
   </form>
 </section>

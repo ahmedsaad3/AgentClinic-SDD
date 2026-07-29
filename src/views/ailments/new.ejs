@@ -1,28 +1,28 @@
 <section class="form-section">
-  <h2>Add New Ailment</h2>
+  <h2><%= t('ailments.new.heading') %></h2>
   <form method="POST" action="/ailments" class="data-form">
     <div class="form-group">
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" placeholder="e.g. Prompt Fatigue" required>
+      <label for="name"><%= t('ailments.new.name') %></label>
+      <input type="text" id="name" name="name" placeholder="<%= t('ailments.new.name.placeholder') %>" required>
     </div>
     <div class="form-group">
-      <label for="description">Description</label>
+      <label for="description"><%= t('ailments.new.description') %></label>
       <textarea id="description" name="description" rows="3" required></textarea>
     </div>
     <div class="form-group">
-      <label for="severity">Severity (1–5)</label>
+      <label for="severity"><%= t('ailments.new.severity') %></label>
       <select id="severity" name="severity" required>
-        <option value="">-- Select severity --</option>
-        <option value="1">1 - Very Low</option>
-        <option value="2">2 - Low</option>
-        <option value="3">3 - Moderate</option>
-        <option value="4">4 - High</option>
-        <option value="5">5 - Critical</option>
+        <option value=""><%= t('ailments.new.severity.default') %></option>
+        <option value="1"><%= t('ailments.new.severity.1') %></option>
+        <option value="2"><%= t('ailments.new.severity.2') %></option>
+        <option value="3"><%= t('ailments.new.severity.3') %></option>
+        <option value="4"><%= t('ailments.new.severity.4') %></option>
+        <option value="5"><%= t('ailments.new.severity.5') %></option>
       </select>
     </div>
     <div class="form-actions">
-      <button type="submit" class="btn">Create Ailment</button>
-      <a href="/ailments" class="btn btn-secondary">Cancel</a>
+      <button type="submit" class="btn"><%= t('ailments.new.submit') %></button>
+      <a href="/ailments" class="btn btn-secondary"><%= t('ailments.new.cancel') %></a>
     </div>
   </form>
 </section>

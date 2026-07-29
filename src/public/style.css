@@ -570,8 +570,103 @@
     gap: var(--spacing-sm);
   }
 
-  .data-table {
+    .data-table {
     display: block;
     overflow-x: auto;
+  }
+}
+
+[dir="rtl"] .site-header {
+  text-align: right;
+}
+
+[dir="rtl"] .site-nav {
+  justify-content: flex-start;
+}
+
+[dir="rtl"] .site-nav a {
+  direction: ltr;
+  display: inline-block;
+}
+
+[dir="rtl"] .data-table th {
+  text-align: right;
+}
+
+[dir="rtl"] .data-table td {
+  text-align: right;
+}
+
+[dir="rtl"] .data-form label {
+  text-align: right;
+}
+
+[dir="rtl"] .detail-list dt {
+  text-align: right;
+}
+
+[dir="rtl"] .detail-list dd {
+  text-align: right;
+}
+
+[dir="rtl"] .detail h2,
+[dir="rtl"] .form-section h2,
+[dir="rtl"] .section-title,
+[dir="rtl"] .related h3,
+[dir="rtl"] .related h4 {
+  text-align: right;
+}
+
+[dir="rtl"] .stat-card {
+  direction: rtl;
+}
+
+[dir="rtl"] .severity-bar-row {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .severity-bar-fill {
+  justify-content: flex-start;
+}
+
+[dir="rtl"] .top-list li {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .form-actions {
+  justify-content: flex-end;
+}
+
+[dir="rtl"] .dashboard-grid {
+  direction: rtl;
+}
+
+[dir="rtl"] .card h3 {
+  text-align: right;
+}
+
+[dir="rtl"] .wellness-card h4 {
+  text-align: right;
+}
+
+[dir="rtl"] .site-footer {
+  text-align: right;
+}
+
+[dir="rtl"] .inline-form h4 {
+  text-align: right;
+}
+
+[dir="rtl"] .actions {
+  text-align: right;
+}
+
+@media (max-width: 480px) {
+  [dir="rtl"] .site-nav {
+    align-items: flex-end;
+  }
+
+  [dir="rtl"] .site-nav a {
+    text-align: right;
   }
 }

@@ -24,8 +24,16 @@ Implementation proceeds in nano phases, each delivering a shippable increment.
 - View appointment calendar
 - Mark appointments as completed or cancelled
 
-## Phase 3 — Dashboard Polish
+## Phase 3 — Dashboard Polish ✅
 
 - Staff dashboard with overview stats
 - Responsive, attractive styling per Steve's requirement
 - Final polish and demo-ready state
+
+## Phase 4 — Arabic Language Support
+
+- Internationalization (i18n) infrastructure with JSON translation files
+- Full Arabic (العربية) translations for every page and UI element
+- Right-to-left (RTL) layout with Arabic typography and mirrored UI
+- Language toggle in nav bar with cookie persistence
+- Zero-dependency approach — no third-party i18n libraries

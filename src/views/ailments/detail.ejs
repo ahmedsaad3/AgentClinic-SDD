@@ -1,58 +1,58 @@
 <section class="detail">
   <h2><%= ailment.name %></h2>
   <dl class="detail-list">
-    <dt>Description</dt>
+    <dt><%= t('ailments.detail.description') %></dt>
     <dd><%= ailment.description %></dd>
-    <dt>Severity</dt>
+    <dt><%= t('ailments.detail.severity') %></dt>
     <dd><span class="severity severity-<%= ailment.severity %>"><%= ailment.severity %>/5</span></dd>
-    <dt>Recorded</dt>
+    <dt><%= t('ailments.detail.recorded') %></dt>
     <dd><%= ailment.created_at %></dd>
   </dl>
 </section>
 
 <section class="related">
-  <h3>Linked Therapies</h3>
+  <h3><%= t('ailments.detail.linkedTherapies') %></h3>
   <% if (therapies.length > 0) { %>
   <table class="data-table">
     <thead>
       <tr>
-        <th>Name</th>
-        <th>Duration</th>
-        <th>Actions</th>
+        <th><%= t('therapies.list.header.name') %></th>
+        <th><%= t('ailments.detail.duration') %></th>
+        <th><%= t('ailments.detail.actions') %></th>
       </tr>
     </thead>
     <tbody>
       <% therapies.forEach(function(t) { %>
       <tr>
         <td><a href="/therapies/<%= t.id %>"><%= t.name %></a></td>
-        <td><%= t.duration_minutes %> min</td>
-        <td>-</td>
+        <td><%= t.duration_minutes %> <%= t('common.min') %></td>
+        <td><%= t('common.noneDash') %></td>
       </tr>
       <% }) %>
     </tbody>
   </table>
   <% } else { %>
-  <p>No therapies linked yet.</p>
+  <p><%= t('ailments.detail.noTherapies') %></p>
   <% } %>
 
   <% if (allTherapies.length > therapies.length) { %>
-  <h4>Link a Therapy</h4>
+  <h4><%= t('ailments.detail.linkTherapy') %></h4>
   <form method="POST" action="/ailments/<%= ailment.id %>/therapies" class="data-form inline-form">
     <div class="form-group">
       <select name="therapy_id" required>
-        <option value="">-- Select a therapy --</option>
+        <option value=""><%= t('ailments.detail.selectTherapy') %></option>
         <% allTherapies.forEach(function(t) { %>
-        <option value="<%= t.id %>"><%= t.name %> (<%= t.duration_minutes %> min)</option>
+        <option value="<%= t.id %>"><%= t.name %> (<%= t.duration_minutes %> <%= t('common.min') %>)</option>
         <% }) %>
       </select>
     </div>
     <div class="form-actions">
-      <button type="submit" class="btn">Link Therapy</button>
+      <button type="submit" class="btn"><%= t('ailments.detail.linkBtn') %></button>
     </div>
   </form>
   <% } %>
 </section>
 
 <div class="actions">
-  <a href="/ailments" class="btn">Back to Ailments</a>
+  <a href="/ailments" class="btn"><%= t('ailments.detail.back') %></a>
 </div>

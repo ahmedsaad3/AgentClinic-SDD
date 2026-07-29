@@ -7,12 +7,15 @@ import { router as ailmentsRouter } from './routes/ailments';
 import { router as therapiesRouter } from './routes/therapies';
 import { router as appointmentsRouter } from './routes/appointments';
 import { router as dashboardRouter } from './routes/dashboard';
+import { i18nMiddleware } from './middleware/i18n';
 
 const app = express();
 const PORT = 3000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use(i18nMiddleware);
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));

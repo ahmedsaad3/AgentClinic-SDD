@@ -1,50 +1,50 @@
 <section class="dashboard">
-  <h2 class="section-title">Clinic Overview</h2>
+  <h2 class="section-title"><%= t('dashboard.title') %></h2>
 
   <div class="stat-cards">
     <div class="stat-card">
       <span class="stat-number"><%= counts.agents %></span>
-      <span class="stat-label">Agents</span>
+      <span class="stat-label"><%= t('dashboard.agents') %></span>
     </div>
     <div class="stat-card">
       <span class="stat-number"><%= counts.ailments %></span>
-      <span class="stat-label">Ailments</span>
+      <span class="stat-label"><%= t('dashboard.ailments') %></span>
     </div>
     <div class="stat-card">
       <span class="stat-number"><%= counts.therapies %></span>
-      <span class="stat-label">Therapies</span>
+      <span class="stat-label"><%= t('dashboard.therapies') %></span>
     </div>
     <div class="stat-card">
       <span class="stat-number"><%= counts.appointments %></span>
-      <span class="stat-label">Appointments</span>
+      <span class="stat-label"><%= t('dashboard.appointments') %></span>
     </div>
   </div>
 
   <div class="dashboard-grid">
     <section class="card">
-      <h3>Appointment Stats</h3>
+      <h3><%= t('dashboard.appointmentStats') %></h3>
       <div class="stat-list">
         <div class="stat-item">
           <span class="stat-value"><%= appointmentStats.today %></span>
-          <span class="stat-desc">Today</span>
+          <span class="stat-desc"><%= t('dashboard.today') %></span>
         </div>
         <div class="stat-item">
           <span class="stat-value"><%= appointmentStats.upcoming %></span>
-          <span class="stat-desc">Upcoming</span>
+          <span class="stat-desc"><%= t('dashboard.upcoming') %></span>
         </div>
         <div class="stat-item">
           <span class="stat-value stat-completed"><%= appointmentStats.completed %></span>
-          <span class="stat-desc">Completed</span>
+          <span class="stat-desc"><%= t('dashboard.completed') %></span>
         </div>
         <div class="stat-item">
           <span class="stat-value stat-cancelled"><%= appointmentStats.cancelled %></span>
-          <span class="stat-desc">Cancelled</span>
+          <span class="stat-desc"><%= t('dashboard.cancelled') %></span>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h3>Severity Distribution</h3>
+      <h3><%= t('dashboard.severityDist') %></h3>
       <div class="severity-bars">
         <% [1,2,3,4,5].forEach(function(level) {
           var item = severityDistribution.find(function(s) { return s.severity === level; });
@@ -63,86 +63,86 @@
     </section>
 
     <section class="card">
-      <h3>Most Common Ailments</h3>
+      <h3><%= t('dashboard.mostCommonAilments') %></h3>
       <% if (topAilments.length > 0) { %>
       <ol class="top-list">
         <% topAilments.forEach(function(item) { %>
-        <li><a href="/ailments/<%= item.id %>"><%= item.name %></a> <span class="top-count"><%= item.count %> agent<%= item.count !== 1 ? 's' : '' %></span></li>
+        <li><a href="/ailments/<%= item.id %>"><%= item.name %></a> <span class="top-count"><%= item.count %> <%= item.count !== 1 ? t('dashboard.agent_other') : t('dashboard.agent_one') %></span></li>
         <% }) %>
       </ol>
       <% } else { %>
-      <p class="empty-state">No ailment data yet.</p>
+      <p class="empty-state"><%= t('dashboard.noAilmentData') %></p>
       <% } %>
     </section>
 
     <section class="card">
-      <h3>Most Common Therapies</h3>
+      <h3><%= t('dashboard.mostCommonTherapies') %></h3>
       <% if (topTherapies.length > 0) { %>
       <ol class="top-list">
         <% topTherapies.forEach(function(item) { %>
-        <li><a href="/therapies/<%= item.id %>"><%= item.name %></a> <span class="top-count"><%= item.count %> appointment<%= item.count !== 1 ? 's' : '' %></span></li>
+        <li><a href="/therapies/<%= item.id %>"><%= item.name %></a> <span class="top-count"><%= item.count %> <%= item.count !== 1 ? t('dashboard.appointment_other') : t('dashboard.appointment_one') %></span></li>
         <% }) %>
       </ol>
       <% } else { %>
-      <p class="empty-state">No therapy data yet.</p>
+      <p class="empty-state"><%= t('dashboard.noTherapyData') %></p>
       <% } %>
     </section>
   </div>
 
   <section class="card">
-    <h3>Recent Activity</h3>
+    <h3><%= t('dashboard.recentActivity') %></h3>
     <% if (recentActivity.length > 0) { %>
     <table class="data-table">
       <thead>
         <tr>
-          <th>Agent</th>
-          <th>Ailment</th>
-          <th>Therapy</th>
-          <th>Date</th>
-          <th>Status</th>
+          <th><%= t('appointments.list.header.agent') %></th>
+          <th><%= t('appointments.list.header.ailment') %></th>
+          <th><%= t('appointments.list.header.therapy') %></th>
+          <th><%= t('agents.detail.date') %></th>
+          <th><%= t('appointments.list.header.status') %></th>
         </tr>
       </thead>
       <tbody>
         <% recentActivity.forEach(function(a) { %>
         <tr>
           <td><%= a.agent_name %></td>
-          <td><%= a.ailment_name || '-' %></td>
-          <td><%= a.therapy_name || '-' %></td>
+          <td><%= a.ailment_name || t('common.noneDash') %></td>
+          <td><%= a.therapy_name || t('common.noneDash') %></td>
           <td><%= a.scheduled_at %></td>
-          <td><span class="status status-<%= a.status %>"><%= a.status %></span></td>
+          <td><span class="status status-<%= a.status %>"><%= t('common.status.' + a.status) %></span></td>
         </tr>
         <% }) %>
       </tbody>
     </table>
     <% } else { %>
-    <p class="empty-state">No recent activity.</p>
+    <p class="empty-state"><%= t('dashboard.noRecentActivity') %></p>
     <% } %>
   </section>
 
   <section class="card">
-    <h3>Agent Wellness</h3>
+    <h3><%= t('dashboard.agentWellness') %></h3>
     <% if (agentWellness.length > 0) { %>
     <div class="wellness-grid">
       <% agentWellness.forEach(function(agent) { %>
       <div class="wellness-card">
         <h4><a href="/agents/<%= agent.id %>"><%= agent.name %></a></h4>
         <dl class="detail-list">
-          <dt>Role</dt>
+          <dt><%= t('agents.detail.role') %></dt>
           <dd><%= agent.role %></dd>
-          <dt>Model</dt>
+          <dt><%= t('agents.detail.model') %></dt>
           <dd><%= agent.model %></dd>
-          <dt>Ailments</dt>
+          <dt><%= t('dashboard.ailments') %></dt>
           <dd><%= agent.ailmentCount %></dd>
-          <dt>Appointments</dt>
+          <dt><%= t('dashboard.appointments') %></dt>
           <dd><%= agent.totalAppointments %></dd>
-          <dt>Last Visit</dt>
-          <dd><%= agent.lastAppointmentDate || 'Never' %></dd>
+          <dt><%= t('dashboard.upcoming') %></dt>
+          <dd><%= agent.lastAppointmentDate || t('dashboard.never') %></dd>
         </dl>
       </div>
       <% }) %>
     </div>
     <% } else { %>
-    <p class="empty-state">No agent data yet.</p>
+    <p class="empty-state"><%= t('dashboard.noAgentData') %></p>
     <% } %>
   </section>
 </section>
