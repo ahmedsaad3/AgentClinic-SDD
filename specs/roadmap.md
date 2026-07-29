@@ -9,7 +9,7 @@ Implementation proceeds in nano phases, each delivering a shippable increment.
 - Create a landing page with site navigation and responsive design
 - Wire up SQLite database connection
 
-## Phase 2 — CRUD & Data
+## Phase 2 — CRUD & Data ✅
 
 - Define the SQLite schema: agents, ailments, therapies, appointments
 - Create seed data for demo purposes

@@ -6,6 +6,7 @@ import { router as agentsRouter } from './routes/agents';
 import { router as ailmentsRouter } from './routes/ailments';
 import { router as therapiesRouter } from './routes/therapies';
 import { router as appointmentsRouter } from './routes/appointments';
+import { router as dashboardRouter } from './routes/dashboard';
 
 const app = express();
 const PORT = 3000;
@@ -23,6 +24,7 @@ app.use('/agents', agentsRouter);
 app.use('/ailments', ailmentsRouter);
 app.use('/therapies', therapiesRouter);
 app.use('/appointments', appointmentsRouter);
+app.use('/dashboard', dashboardRouter);
 
 initDb();
 

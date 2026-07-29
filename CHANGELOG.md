@@ -2,6 +2,7 @@
 
 ## 2026-07-29
 
+- Add Phase 3 Dashboard Polish: staff dashboard with overview stats, custom CSS design system, responsive refinements
 - Add Phase 2 CRUD & Data: SQLite schema, seed data, models, routes, views, and tests for agents, ailments, therapies, and appointments
 
 ## 2026-07-28
